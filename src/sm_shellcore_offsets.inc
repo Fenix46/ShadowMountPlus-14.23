@@ -494,4 +494,12 @@
     .bridge_cave_size = 0x1900u,
     .sandbox_call_target_offset = 0x195c3c0u,
     .targets = {{.offset = 0x68e330u, .patch_size = 12u}, {.offset = 0x6d9f57u, .patch_size = 5u}, {.offset = 0x320c40u, .patch_size = 12u}, {.offset = 0x31dcf0u, .patch_size = 12u}},
+  },
+  {
+    .firmware = 0x1423u,
+    .name = "14.23",
+    .bridge_cave_offset = 0x19864f0u,
+    .bridge_cave_size = 0x1b10u,
+    .sandbox_call_target_offset = 0x19801f0u,
+    .targets = {{.offset = 0x68ad10u, .patch_size = 12u}, {.offset = 0x6d8477u, .patch_size = 5u}, {.offset = 0x31cd30u, .patch_size = 12u}, {.offset = 0x319fa0u, .patch_size = 12u}},
   }
