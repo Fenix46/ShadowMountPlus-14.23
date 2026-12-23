@@ -88,11 +88,12 @@ jobs:
 
       - name: Build patched PS5 json-c
         run: |
-          make json-c
+          # Use the distribution CMake; preinstalled CMake 4.5 breaks the old json-c try_compile.
+          PATH="/usr/bin:$PATH" make json-c
 
       - name: Check json-c release memory ownership
         run: |
-          python3 tools/build_ps5_json_c.py --host --sanitize --prefix /tmp/smp-json-release
+          PATH="/usr/bin:$PATH" python3 tools/build_ps5_json_c.py --host --sanitize --prefix /tmp/smp-json-release
           cc -std=gnu11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
             -I/tmp/smp-json-release/include tools/check_json_c_release.c \
             /tmp/smp-json-release/lib/libjson-c.a -lm -o /tmp/smp-json-release-test
@@ -144,8 +145,8 @@ jobs:
 
       - name: Build payload
         run: |
-          make clean
-          make -j4 all PS5_SCE_STUBS_DIR="$GITHUB_WORKSPACE/ps5-sdk/sce_stubs"
+          PATH="/usr/bin:$PATH" make clean
+          PATH="/usr/bin:$PATH" make -j4 all PS5_SCE_STUBS_DIR="$GITHUB_WORKSPACE/ps5-sdk/sce_stubs"
 
       - name: Create release archive
         id: package
