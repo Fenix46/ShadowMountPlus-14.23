@@ -77,6 +77,7 @@ def main():
         flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
     build = work / "build"
     subprocess.run([cmake, *toolchain, "-S", str(source), "-B", str(build),
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
         "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=OFF", "-DBUILD_TESTING=OFF",
         "-DBUILD_APPS=OFF",
         "-DENABLE_THREADING=ON", "-DHAVE_USELOCALE=OFF", "-DHAVE_SETLOCALE=OFF",
