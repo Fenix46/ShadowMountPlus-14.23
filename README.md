@@ -13,6 +13,8 @@
 
 **Compatibility:** Supports Jailbroken PS5 firmwares running **[Kstuff-lite v1.07+](https://github.com/EchoStretch/kstuff-lite)**, including firmware 2.00.
 
+**PS5 14.xx fork notes:** This fork adds SceShellCore offsets for firmware **14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42**, extends the vmspace pmap lookup through 14.42, and repairs scanned module filenames to the case recorded in their SELF metadata. The PS5 payload SDK must recognise the target 14.xx firmware; current SDK master supports the whole range above, while older SDKs can be patched with the lab build script.
+
 
 ## 💜 Support Development
 
